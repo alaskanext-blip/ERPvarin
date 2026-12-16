@@ -37,6 +37,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
 nav button.on{background:var(--ink);color:var(--bg)}
+.extlink{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border:1px solid #9fd0f0;border-radius:999px;color:#0b4f7a;text-decoration:none;font-weight:600;font-size:14px;background:#dff1fc;white-space:nowrap}
+.extlink:hover{background:#c9e7fa;border-color:#5bb4e6}
 .seg.lang button{padding:6px 10px;font-size:12px;letter-spacing:.04em}
 main{padding:20px 0 60px}
 section.tab{display:none} section.tab.on{display:block}
@@ -174,6 +176,7 @@ td .acts{display:flex;gap:6px}
     <button data-tab="ask">Preguntar</button>
     <button data-tab="datos">Cargar datos</button>
   </nav>
+  <a class="extlink" href="https://alaskanext-blip.github.io/ERPvarin/Sii" target="_blank" rel="noopener" title="Abrir el Visor SII en una pestaña nueva">Visor SII <span aria-hidden="true">↗</span></a>
   <span class="pill" id="cloudBadge" style="display:none" title=""></span>
   <div class="seg lang" id="langSeg" title="Idioma / Language"><button data-v="es">ES</button><button data-v="en">EN</button></div>
 </div></header>
@@ -466,7 +469,7 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.style.display='bl
 let LANG = (()=>{ try{ return localStorage.getItem('varin_lang')==='en' ? 'en' : 'es'; }catch(e){ return 'es'; } })();
 const I18N_EN = {
   // navegación y encabezado
-  'Ventas y Stock':'Sales & Stock','Ventas':'Sales','Stock':'Stock','Movimientos':'Movements','Conciliación':'Reconciliation','Cargar datos':'Load data','Preguntar':'Ask','Pregúntale a tus datos':'Ask your data','Limpiar':'Clear',
+  'Ventas y Stock':'Sales & Stock','Ventas':'Sales','Stock':'Stock','Movimientos':'Movements','Conciliación':'Reconciliation','Cargar datos':'Load data','Visor SII':'SII viewer','Abrir el Visor SII en una pestaña nueva':'Open the SII viewer in a new tab','Preguntar':'Ask','Pregúntale a tus datos':'Ask your data','Limpiar':'Clear',
   'Asistente sin IA: entiende preguntas simples sobre ventas, stock, cobertura, productos más vendidos, comparaciones por canal o bodega, ingresos de mercadería, productos sin ventas, órdenes y conciliación. Responde con los movimientos por bodega (fuente oficial).':'Assistant without AI: understands simple questions about sales, stock, coverage, top products, channel or warehouse comparisons, inbound stock, products without sales, orders and reconciliation. Answers from warehouse movements (official source).',
   // filtros de ventas
   'Fuente':'Source','Movimientos por bodega (oficial)':'Warehouse movements (official)','Reportes de canales':'Channel reports',
